@@ -2,7 +2,6 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const larga = matchMedia('(min-width:960px)');
 
   /* menu */
   const topo = $('.topo');
@@ -32,7 +31,7 @@
     e.target.classList.add('on'); io.unobserve(e.target);
     if (e.target.dataset.n) conta(e.target);
   }), { threshold: 0, rootMargin: '0px 0px -10% 0px' });
-  $$('[data-r],.tit,.ecg,.mos,.mold,.fx,.li,[data-n]').forEach((el) => io.observe(el));
+  $$('[data-r],.trilho,.tit,.ecg,.mos,.mold,.fx,.li,[data-n]').forEach((el) => io.observe(el));
 
   /* letreiro parado: mostra cada nome uma vez só */
   if (calmo) $$('.mq div').forEach((d) => { const v = new Set(); $$('span', d).forEach((s) => (v.has(s.textContent) ? s.remove() : v.add(s.textContent))); });
@@ -48,16 +47,11 @@
     });
   }
 
-  /* rolagem: progresso, jornada horizontal, história */
-  const prog = $('.prog'), jor = $$('.jor'), hist = $$('.hist'), barra = $('.barra'), hero = $('.chero,.bhero'), insc = $('#inscricao');
+  /* rolagem: progresso, história */
+  const prog = $('.prog'), hist = $$('.hist'), barra = $('.barra'), hero = $('.chero,.bhero'), insc = $('#inscricao');
   const rola = () => {
     const y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
     prog.style.setProperty('--p', H > 0 ? y / H : 0);
-    jor.forEach((j) => {
-      const t = $('.trilho', j); if (!larga.matches || calmo) { t.style.transform = ''; return; }
-      const r = j.getBoundingClientRect(), p = Math.min(1, Math.max(0, (topo.offsetHeight - r.top) / (r.height - innerHeight)));
-      t.style.transform = `translate3d(${-p * (t.scrollWidth - innerWidth)}px,0,0)`;
-    });
     hist.forEach((h) => {
       const a = $$('article', h), im = $$('.fig img', h), ref = innerHeight * .55; let k = 0;
       a.forEach((x, i) => { if (x.getBoundingClientRect().top < ref) k = i; });
