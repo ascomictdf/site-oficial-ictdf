@@ -1,0 +1,11 @@
+# Materiais de referência da marca (não fazem parte do site)
+*.pdf
+WhatsApp Image*
+
+# Ambiente local
+.claude/
+.vercel/
+node_modules/
+.env*
+.DS_Store
+Thumbs.db
